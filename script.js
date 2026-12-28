@@ -161,7 +161,7 @@ const PUBLICATIONS = [
 }`
   },
 
-  // --- POLICY REPORTS & WORKING PAPERS ---
+  // --- POLICY & CENTRAL BANK PUBLICATIONS ---
   {
     category: "policy",
     badge: "BIS / BCBS Working Paper",
@@ -183,71 +183,6 @@ const PUBLICATIONS = [
   },
   {
     category: "policy",
-    badge: "FDIC Policy Report",
-    year: "2023",
-    title: "Options for Deposit Insurance Reform",
-    authors: "Contributing Author",
-    venue: "Federal Deposit Insurance Corporation Report, May 2023",
-    url: "https://www.fdic.gov/analysis/options-deposit-insurance-reform/",
-    tags: ["Deposit Insurance", "Banking Regulation", "Financial Stability"],
-    abstract: "Comprehensive FDIC report examining the history and structure of the U.S. deposit insurance system following the Spring 2023 bank failures. Evaluates vulnerabilities associated with uninsured deposits and analyzes three primary policy reform options—Limited Coverage, Unlimited Coverage, and Targeted Coverage for business payment accounts—balancing financial stability, moral hazard, and systemic cost.",
-    bibtex: `@techreport{fdic2023options,
-  author      = {{Federal Deposit Insurance Corporation}},
-  title       = {Options for Deposit Insurance Reform},
-  institution = {Federal Deposit Insurance Corporation},
-  month       = {May},
-  year        = {2023}
-}`
-  },
-  {
-    category: "policy",
-    badge: "Working Paper",
-    year: "2022",
-    title: "Back to the Real Economy: The Effects of Risk Mispricing on the Term Premium and Bank Lending",
-    authors: "with Kristina Bluwstein",
-    venue: "FDIC Center for Financial Research Working Paper No. 2022-03",
-    url: null,
-    tags: ["DSGE", "Term Premium", "Bank Lending"],
-    extras: [
-      {
-        label: "Blog Post (Bank Underground)",
-        url: "https://bankunderground.co.uk/2019/10/02/perceiving-risk-wrong-what-happens-when-markets-misprice-risk/",
-        type: "blog"
-      }
-    ],
-    abstract: "Bond markets can plummet or rally on sentiment-driven reactions unrelated to fundamentals, reflecting mispricing of long-term assets that feeds back into credit supply. We construct a DSGE model with heterogeneous banks and time-varying term premiums to study bond risk mispricing shocks. Overpricing risk raises the term premium and lowers output as banks tighten lending standards, whereas underpricing risk compresses the term premium and fuels a credit boom that leads to a deeper recession upon snapback.",
-    bibtex: `@techreport{bluwstein2022back,
-  author      = {Bluwstein, Kristina and Yung, Julieta},
-  title       = {Back to the Real Economy: The Effects of Risk Mispricing on the Term Premium and Bank Lending},
-  institution = {FDIC Center for Financial Research},
-  type        = {Working Paper},
-  number      = {2022-03},
-  year        = {2022}
-}`
-  },
-  {
-    category: "policy",
-    badge: "Working Paper",
-    year: "2020",
-    title: "Riding the Yield Curve: Risk Taking Behavior in a Low Interest Rate Environment",
-    authors: "with Ralph Chami, Thomas Cosimano, and Celine Rochon",
-    venue: "International Monetary Fund Working Paper No. WP/20/53",
-    url: null,
-    tags: ["Monetary Policy", "Asset Pricing", "Risk-Taking"],
-    abstract: "Investors seek to hedge against interest rate risk by taking long or short positions on bonds of different maturities. We study changes in risk-taking behavior in a low interest rate environment by estimating a non-linear market stochastic discount factor consistent with empirical cashflow valuations, demonstrating how capital losses are amplified when rates rise after investors extend maturity.",
-    bibtex: `@techreport{chami2020riding,
-  author      = {Chami, Ralph and Cosimano, Thomas and Rochon, Celine and Yung, Julieta},
-  title       = {Riding the Yield Curve: Risk Taking Behavior in a Low Interest Rate Environment},
-  institution = {International Monetary Fund},
-  type        = {IMF Working Paper},
-  number      = {WP/20/53},
-  year        = {2020}
-}`
-  },
-
-  // --- ECONOMIC COMMENTARY (DALLAS FED) ---
-  {
-    category: "commentary",
     badge: "Dallas Fed Economic Letter",
     year: "2018",
     title: "Global Inter-Firm Network Reveals Centrality of U.S. and Financial Sector",
@@ -258,7 +193,7 @@ const PUBLICATIONS = [
     abstract: "Analyzes global equity co-movements across more than a thousand major firms to map the international corporate network, highlighting the central role of U.S. institutions and the global financial sector in shock transmission."
   },
   {
-    category: "commentary",
+    category: "policy",
     badge: "Dallas Fed Economic Letter",
     year: "2017",
     title: "Impact of Macroeconomic Surprises Changed After Zero Lower Bound",
@@ -269,7 +204,7 @@ const PUBLICATIONS = [
     abstract: "Examines how domestic and international bond and equity markets responded to U.S. macroeconomic data surprises before, during, and after the federal funds rate reached the zero lower bound."
   },
   {
-    category: "commentary",
+    category: "policy",
     badge: "Dallas Fed Economic Letter",
     year: "2016",
     title: "Stock Market Provides Imperfect View of Real U.S. Economy",
@@ -280,7 +215,7 @@ const PUBLICATIONS = [
     abstract: "Evaluates the divergence between U.S. equity market indices and domestic economic fundamentals, highlighting how global revenue exposure and sector composition complicate using stock prices as a real-time economic gauge."
   },
   {
-    category: "commentary",
+    category: "policy",
     badge: "Dallas Fed Annual Report",
     year: "2015",
     title: "Spillovers of Conventional and Unconventional Monetary Policy: The Role of Real and Financial Linkages",
@@ -354,7 +289,7 @@ function renderPublications() {
 
     const linkBtnHtml = p.url
       ? `<a href="${p.url}" target="_blank" rel="noopener" class="pub-btn pub-btn-primary">
-           ${p.category === "commentary" ? "Read Article" : "Publication"}
+           ${p.badge.startsWith("Dallas Fed") ? "Read Article" : "Publication"}
            ${ICONS.external}
          </a>`
       : "";
@@ -470,6 +405,16 @@ themeToggle.addEventListener("click", () => {
   localStorage.setItem("jy-theme", next);
 });
 
+// Dynamic tab counts so counts never drift out of sync
+function updateCounts() {
+  const byCat = (c) => PUBLICATIONS.filter((p) => p.category === c).length;
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set("countAll", PUBLICATIONS.length);
+  set("countJournal", byCat("journal"));
+  set("countPolicy", byCat("policy"));
+}
+
 // Footer Year & Initial Render
 document.getElementById("year").textContent = new Date().getFullYear();
+updateCounts();
 renderPublications();

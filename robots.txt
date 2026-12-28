@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yungjulieta.github.io/sitemap.xml
